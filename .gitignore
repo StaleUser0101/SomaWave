@@ -15,3 +15,12 @@ htmlcov/
 settings.json
 channels.json
 *.log
+
+# Local development records
+/AGENTS.md
+/APPLICATION_STANDARDS.md
+/DEVELOPMENT_WORKFLOW.md
+/PROJECT_REQUIREMENTS.md
+/PROJECT_STATUS.md
+/RELEASE_CHECKLIST.md
+/.local/
