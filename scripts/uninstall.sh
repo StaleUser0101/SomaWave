@@ -14,10 +14,7 @@ icon="$data_home/icons/hicolor/512x512/apps/somawave.png"
 if [[ -f $icon && ! -L $icon ]] && [[ $(sha256sum < "$icon") == "$radio  -" ]]; then
     rm -f -- "$icon"
 fi
-if [[ -f $data_home/somawave/radio-template.svg ]]; then
-    bash "$(dirname -- "$0")/theme-icon.sh" --remove || :
-    rm -f -- "$data_home/somawave/radio-template.svg"
-fi
+python3 -I "$(dirname -- "$0")/icons.py" remove || printf 'Check remaining SomaWave icon links.\n' >&2
 rm -f -- "$HOME/.local/bin/somawave" \
     "$data_home/applications/somawave.desktop"
 rm -rf -- "$data_home/somawave/venv"

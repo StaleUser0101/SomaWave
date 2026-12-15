@@ -1,0 +1,24 @@
+# Run the refresh in each active desktop session, with that user's environment.
+refresh_icons() {
+    local runtime uid
+    [ -x /usr/share/omarchy/bin/omarchy-theme-icon-palette ] || return 0
+    for runtime in /run/user/[0-9]*; do
+        [ -S "$runtime/bus" ] || continue
+        uid=${runtime##*/}
+        [ "$uid" -ge 1000 ] || continue
+        systemd-run --quiet --wait --user --machine="$uid@.host" \
+            /usr/bin/bash -c '
+                [ -d "$HOME/.local/state/omarchy/current" ] || exit 0
+                export OMARCHY_PATH=/usr/share/omarchy PATH=/usr/share/omarchy/bin:/usr/bin
+                if [ -f /usr/lib/somawave/icons.py ]; then
+                    python3 -I /usr/lib/somawave/icons.py native
+                else
+                    omarchy-theme-set-icons
+                fi
+            ' || echo "SomaWave icon refresh deferred until the next theme change."
+    done
+}
+
+post_install() { refresh_icons; }
+post_upgrade() { refresh_icons; }
+post_remove() { refresh_icons; }

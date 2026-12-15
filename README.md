@@ -78,12 +78,12 @@ The native Arch package was manually tested for installation and playback on Oma
 ## Native Arch Linux package
 
 The native package is recommended for Omarchy and CachyOS. On a fully
-up-to-date system, download [`somawave-1.0.3-1-any.pkg.tar.zst`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/somawave-1.0.3-1-any.pkg.tar.zst)
+up-to-date system, download [`somawave-1.0.3-2-any.pkg.tar.zst`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/somawave-1.0.3-2-any.pkg.tar.zst)
 and [`SHA256SUMS-arch`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/SHA256SUMS-arch) to the same directory and run:
 
 ```bash
 sha256sum -c SHA256SUMS-arch
-sudo pacman -U ./somawave-1.0.3-1-any.pkg.tar.zst
+sudo pacman -U ./somawave-1.0.3-2-any.pkg.tar.zst
 /usr/bin/somawave
 ```
 
@@ -194,9 +194,15 @@ Press **O** or click **Settings** in the header. Changes save immediately. Press
 
 SomaWave reads the active Omarchy `colors.toml` from the current theme under `~/.local/state/omarchy` or the legacy `~/.config/omarchy` location. It also checks the corresponding XDG paths. Light and dark palettes reload within about a second, with contrast adjustments for text and controls. The original SomaWave palette is used when a readable Omarchy palette is unavailable. SomaWave leaves terminal opacity unchanged.
 
-The launcher uses `Icon=somawave`. Desktop icon themes take precedence over the full-color radio. On Omarchy the standalone installer or first native desktop launch registers `~/.config/omarchy/hooks/theme-set.d/somawave`. It draws a scalable radio from the active background, foreground and accent whenever the theme changes. A dedicated Omarchy icon takes priority. Missing or unreadable colors restore full color. Reopen the launcher if it caches an old icon.
+The launcher uses `Icon=somawave`. Omarchy 4.6 renders the radio from its own
+palette when Arcade or Papercraft is active. Theme and icon set changes take
+effect through Omarchy's icon refresh. Other sets and desktops use the
+full-color radio unless the desktop supplies a dedicated SomaWave icon.
 
-To remove the native per-user hook immediately, run `/usr/lib/somawave/theme-icon --remove` before removing the package. Otherwise the hook cleans itself up on the next theme change after removal.
+The Arch package supplies both templates system-wide. The standalone installer
+links them under `~/.config/omarchy/icons/{arcade,papercraft}` when the native
+renderer is available. It preserves existing overrides and skips linked or
+Git-managed sets. No background service or custom theme hook is needed.
 
 The spectrum shows up to 40 logarithmically spaced bands from 45 Hz to 10.5 kHz and refreshes at up to 30 frames per second. MPV's built-in FFmpeg filters measure a copy of the decoded SomaWave stream before volume and mute are applied. The display combines adjacent bands in narrow panels and uses up to eight rows, shrinking or hiding to leave room for the metadata and controls.
 

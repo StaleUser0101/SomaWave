@@ -1,7 +1,8 @@
 #!/bin/sh
 
-if command -v omarchy-theme-set >/dev/null 2>&1; then
-    /usr/lib/somawave/theme-icon || :
+# Migrate sessions that were offline during the package upgrade.
+if [ -f "$HOME/.config/omarchy/hooks/theme-set.d/somawave" ]; then
+    python3 -I /usr/lib/somawave/icons.py native || :
 fi
 if command -v omarchy-launch-tui >/dev/null 2>&1; then
     exec omarchy-launch-tui --app-id=somawave /usr/bin/somawave

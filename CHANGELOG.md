@@ -2,7 +2,7 @@
 
 ## 1.0.3
 
-- Replace the launcher and README waveform with a radio. Follow Omarchy theme changes with a per-user hook and use full color elsewhere.
+- Replace the launcher and README waveform with a radio. Use native Omarchy templates for Arcade and Papercraft, with full-color fallback elsewhere. Remove the original candidate’s unmodified theme hook on upgrade.
 - Preserve custom launcher icons and recognize theme overrides during installation and removal.
 
 ## 1.0.2

@@ -246,6 +246,11 @@ current, available = (tuple(map(int, version.split("."))) for version in (instal
 print((current > available) - (current < available))
 PY
                 ) || fail 'Cannot safely compare standalone versions.'
+                # The first 1.0.3 candidate used a per-user theme hook.
+                if [[ $comparison == 0 && $standalone_version == 1.0.3 &&
+                      -f $data_home/somawave/radio-template.svg ]]; then
+                    comparison=-1
+                fi
             fi
             ;;
         native|migrate)

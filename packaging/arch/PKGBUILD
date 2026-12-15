@@ -1,7 +1,8 @@
 # Maintainer: StaleUser0101
 pkgname=somawave
 pkgver=1.0.3
-pkgrel=1
+pkgrel=2
+install=somawave.install
 pkgdesc='Terminal player for SomaFM with live spectrum and metadata'
 arch=('any')
 url='https://github.com/StaleUser0101/SomaWave'
@@ -13,10 +14,10 @@ source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
         'somawave.desktop'
         'somawave-terminal.desktop'
         'somawave-launch')
-sha256sums=('91a74ddcfd17a93e66f57ef50b3d8a1fb98b2886033cff2c3107e3765eb7f4bd'
+sha256sums=('539fea532b32d8f86eb67afb8a1f12a10c54b8baace50a7be3d3e0ac99380704'
             '5b7d2e0911bf7927b5e846bedc6d3470494e2a6e0d00548e7f5d25af62efb3ad'
             '87b11116ef0942f1494674be898db657db6891dc17665719bf7d6b173a1a052e'
-            '199f214c9a509cd9222695ebfc99348fbb76c02b1669552e43a51452e222fa03')
+            'ef243d3cb1638fece327d0ee76754f33649c64e1a0daa04ef9fdf834faf5356e')
 
 build() {
     cd "$pkgname-$pkgver"
@@ -35,7 +36,10 @@ package() {
     install -Dm644 "$srcdir/somawave.desktop" "$pkgdir/usr/share/applications/somawave.desktop"
     install -Dm644 "$srcdir/somawave-terminal.desktop" "$pkgdir/usr/share/$pkgname/somawave-terminal.desktop"
     install -Dm644 assets/somawave.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/somawave.png"
-    install -Dm644 assets/somawave.svg "$pkgdir/usr/share/somawave/radio-template.svg"
-    install -Dm755 scripts/theme-icon.sh "$pkgdir/usr/lib/somawave/theme-icon"
+    local set
+    for set in arcade papercraft; do
+        install -Dm644 assets/somawave.svg.tpl "$pkgdir/usr/share/omarchy/icons/$set/somawave.svg.tpl"
+    done
+    install -Dm644 scripts/icons.py "$pkgdir/usr/lib/somawave/icons.py"
     install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE THIRD_PARTY_NOTICES.md
 }

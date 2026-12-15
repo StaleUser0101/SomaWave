@@ -23,6 +23,12 @@ distribution. In a disposable Arch environment, verify installation, playback,
 desktop launch, upgrade, removal, and reinstallation. Use an isolated XDG
 profile to verify that settings, favorites, history, and the cache survive.
 
+Keep `somawave.install` beside the PKGBUILD. The package supplies
+`somawave.svg.tpl` under both `/usr/share/omarchy/icons/arcade` and
+`/usr/share/omarchy/icons/papercraft`. Test an upgrade from 1.0.3-1 and
+confirm the old hook and its private SVG link disappear. Check that
+`omarchy-theme-set-icons` updates the active session after each transaction.
+
 When checking launcher artwork, use one installation at a time. A previous
 system-wide scalable SVG may take priority over the standalone full-color
 PNG in some launchers. Finish migration before checking the fallback.
@@ -36,7 +42,7 @@ Copy the validated package to the permanent release directory. From that
 directory:
 
 ```bash
-package=somawave-1.0.3-1-any.pkg.tar.zst  # Match the version just built.
+package=somawave-1.0.3-2-any.pkg.tar.zst  # Match the version just built.
 sha256sum "$package" > SHA256SUMS-arch
 sha256sum -c SHA256SUMS-arch
 ```

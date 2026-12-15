@@ -127,10 +127,7 @@ icon="$data_home/icons/hicolor/scalable/apps/somawave.svg"
 if [[ -f $icon && ! -L $icon ]] && [[ $(sha256sum < "$icon") == "$waveform  -" ]]; then
     rm -f -- "$icon"
 fi
-if command -v omarchy-theme-set >/dev/null 2>&1; then
-    install -m644 "$repo/assets/somawave.svg" "$data_home/somawave/radio-template.svg"
-    bash "$repo/scripts/theme-icon.sh" || :
-fi
+python3 -I "$repo/scripts/icons.py" install || printf 'SomaWave icon setup deferred.\n' >&2
 mv -fT -- "$wrapper_tmp" "$bin_home/somawave"
 mv -fT -- "$launcher_tmp" "$launcher"
 printf 'Installed SomaWave. Launch it from your app menu or run %s/somawave.\n' "$bin_home"
