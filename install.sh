@@ -128,7 +128,7 @@ main() {
     local distro='' like='' os_name='' os_release key value word
     local native=false standalone=false mode=standalone description action
     local native_version='' standalone_version='' installed_info package_name extra
-    local data_home wrapper venv launcher icon target expected resolved
+    local data_home wrapper venv launcher target expected resolved
     local scratch tag asset manifest archive archive_manifest selection source_dir
     local arch package_version package_release pkg_python system_python paths answer comparison
     local -a standalone_metadata selection_fields
@@ -175,7 +175,6 @@ main() {
     venv="$data_home/somawave/venv"
     wrapper="$HOME/.local/bin/somawave"
     launcher="$data_home/applications/somawave.desktop"
-    icon="$data_home/icons/hicolor/scalable/apps/somawave.svg"
 
     if [[ $mode == native ]] && installed_info=$(pacman -Q somawave 2>/dev/null); then
         read -r package_name native_version extra <<< "$installed_info"
@@ -185,7 +184,7 @@ main() {
         printf 'Installed (native): %s\n' "$native_version"
     fi
 
-    for target in "$wrapper" "$venv" "$launcher" "$icon"; do
+    for target in "$wrapper" "$venv" "$launcher"; do
         if [[ -e $target || -L $target ]]; then
             standalone=true
         fi
@@ -202,7 +201,7 @@ main() {
         standalone_version=${standalone_metadata[0]##*/somawave-}
         standalone_version=${standalone_version%.dist-info}
         printf 'Installed (standalone): %s\n' "$standalone_version"
-        [[ ! -d $launcher && ! -d $icon ]] || fail 'A standalone launcher or icon path is a directory.'
+        [[ ! -d $launcher ]] || fail 'A standalone launcher path is a directory.'
         [[ $mode != native ]] || mode=migrate
     fi
     resolved=$(type -P somawave || true)
@@ -334,7 +333,7 @@ PY
         if [[ $mode == migrate ]]; then
             bash "$source_dir/scripts/uninstall.sh" <&3 ||
                 fail 'Native package installed, but standalone cleanup failed. Follow the manual migration instructions.'
-            for target in "$wrapper" "$venv" "$launcher" "$icon"; do
+            for target in "$wrapper" "$venv" "$launcher"; do
                 [[ ! -e $target && ! -L $target ]] ||
                     fail "Standalone cleanup left $target. Follow the manual migration instructions."
             done

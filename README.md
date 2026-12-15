@@ -126,7 +126,7 @@ From the extracted Linux archive or a checkout of this repository, run the insta
 ./scripts/install.sh
 ```
 
-The installer checks for Python and MPV, creates or reuses a dedicated Python virtual environment, and installs Textual and its Python dependencies there. It also installs the original SVG icon and a desktop launcher. Installation runs as your regular user.
+The installer checks for Python and MPV, creates or reuses a dedicated Python virtual environment, and installs Textual and its Python dependencies there. It installs a desktop launcher and adds the SVG icon if no override exists. Installation runs as your regular user.
 
 Open **SomaWave** from your app menu or run `~/.local/bin/somawave` in your existing terminal. Use `somawave` when `~/.local/bin` is on your PATH.
 
@@ -151,7 +151,7 @@ For an existing Python virtual environment, install the downloaded `.whl` with t
 
 Quit SomaWave, extract the new release or check out its source in your repository, and rerun `./scripts/install.sh` with the same XDG environment used for installation. The existing settings and station cache carry over, including favorites and recent history.
 
-Run `./scripts/uninstall.sh` to remove the installed command, desktop launcher, icon, and application virtual environment. Use the same XDG data location as installation. Uninstall preserves preferences, station cache, and the source checkout.
+Run `./scripts/uninstall.sh` to remove the installed command, desktop launcher, icon, and application virtual environment. Use the same XDG data location as installation. Uninstall preserves custom icon overrides, preferences, station cache, and the source checkout.
 
 ## Controls
 

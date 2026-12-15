@@ -230,6 +230,13 @@ class QuickInstallTests(unittest.TestCase):
         self.assertIn("/usr/bin/somawave", output)
         self.assertEqual(self.fixture.joinpath("native").read_text(), "4.5.6-2")
 
+    def test_theme_icon_is_not_a_standalone_install(self):
+        icon = Path(self.env["XDG_DATA_HOME"]) / "icons/hicolor/scalable/apps/somawave.svg"
+        icon.parent.mkdir(parents=True)
+        icon.symlink_to(self.fixture / "theme.svg")
+        self.assertIn("/usr/bin/somawave", self.run_install())
+        self.assertTrue(icon.is_symlink())
+
     def test_upgrade_native_package_revision(self):
         self.fixture.joinpath("native").write_text("4.5.6-1")
         self.assertIn("Installed (native): 4.5.6-1", self.run_install())

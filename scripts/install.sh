@@ -117,7 +117,10 @@ fi
 "$venv/bin/python" -m pip install "$scratch"/somawave-*.whl
 installed=true
 
-mv -fT -- "$icon_tmp" "$icon"
+# A desktop icon set may already own the name, including a symlink.
+if [[ ! -e $icon && ! -L $icon ]]; then
+    mv -nT -- "$icon_tmp" "$icon"
+fi
 mv -fT -- "$wrapper_tmp" "$bin_home/somawave"
 mv -fT -- "$launcher_tmp" "$launcher"
 printf 'Installed SomaWave. Launch it from your app menu or run %s/somawave.\n' "$bin_home"
