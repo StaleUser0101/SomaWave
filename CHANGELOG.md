@@ -1,9 +1,17 @@
 # Changelog
 
+## 1.0.4
+
+Changes since the previous stable release, v1.0.2.
+
+- Replace the waveform in the launcher and README with a radio icon.
+- Recolor the radio automatically when the Omarchy 4.6 theme changes with Arcade or Papercraft selected. Other icon sets and desktops use the full-color radio by default.
+- Preserve custom launcher icons during installation, upgrades and removal. Refresh Omarchy’s icons after package changes and remove the unmodified theme hook from early v1.0.3 installations.
+- Use a 48 kHz audio fixture for more reliable spectrum testing with MPV 0.37. Playback and spectrum settings are unchanged.
+
 ## 1.0.3
 
-- Replace the launcher and README waveform with a radio. Use native Omarchy templates for Arcade and Papercraft, with full-color fallback elsewhere. Remove the original candidate’s unmodified theme hook on upgrade.
-- Preserve custom launcher icons and recognize theme overrides during installation and removal.
+Tagged without a stable release. The radio icon and theme integration are included in v1.0.4.
 
 ## 1.0.2
 
