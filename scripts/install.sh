@@ -18,7 +18,7 @@ data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
 bin_home="$HOME/.local/bin"
 venv="$data_home/somawave/venv"
 launcher="$data_home/applications/somawave.desktop"
-icon="$data_home/icons/hicolor/scalable/apps/somawave.svg"
+icon="$data_home/icons/hicolor/512x512/apps/somawave.png"
 
 scratch="$(mktemp -d)"
 new_venv=false
@@ -52,8 +52,8 @@ done
 install -d -- "$bin_home" "$(dirname -- "$launcher")" "$(dirname -- "$icon")"
 wrapper_tmp="$(mktemp -- "$bin_home/.somawave.XXXXXX")"
 launcher_tmp="$(mktemp -- "${launcher%.desktop}.XXXXXX.desktop")"
-icon_tmp="$(mktemp -- "${icon%.svg}.XXXXXX.svg")"
-install -m 644 -- "$repo/assets/somawave.svg" "$icon_tmp"
+icon_tmp="$(mktemp -- "${icon%.png}.XXXXXX.png")"
+install -m 644 -- "$repo/assets/somawave.png" "$icon_tmp"
 
 printf '#!/usr/bin/env bash\nexec %q -m somawave "$@"\n' "$venv/bin/python" > "$wrapper_tmp"
 chmod 755 -- "$wrapper_tmp"
@@ -120,6 +120,16 @@ installed=true
 # A desktop icon set may already own the name, including a symlink.
 if [[ ! -e $icon && ! -L $icon ]]; then
     mv -nT -- "$icon_tmp" "$icon"
+fi
+# Only remove the original standalone waveform, never an icon set's link.
+waveform=131992e1045593554054caa414b29be4e51e5f2c8510e2a2c8f87b66b366c6dd
+icon="$data_home/icons/hicolor/scalable/apps/somawave.svg"
+if [[ -f $icon && ! -L $icon ]] && [[ $(sha256sum < "$icon") == "$waveform  -" ]]; then
+    rm -f -- "$icon"
+fi
+if command -v omarchy-theme-set >/dev/null 2>&1; then
+    install -m644 "$repo/assets/somawave.svg" "$data_home/somawave/radio-template.svg"
+    bash "$repo/scripts/theme-icon.sh" || :
 fi
 mv -fT -- "$wrapper_tmp" "$bin_home/somawave"
 mv -fT -- "$launcher_tmp" "$launcher"

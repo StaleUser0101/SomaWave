@@ -9,6 +9,15 @@ icon="$data_home/icons/hicolor/scalable/apps/somawave.svg"
 if [[ -f $icon && ! -L $icon ]] && [[ $(sha256sum < "$icon") == "$waveform  -" ]]; then
     rm -f -- "$icon"
 fi
+radio=a53826e796b70569869b79fe05cb41d447d046614f46c0d685426d172bca192b
+icon="$data_home/icons/hicolor/512x512/apps/somawave.png"
+if [[ -f $icon && ! -L $icon ]] && [[ $(sha256sum < "$icon") == "$radio  -" ]]; then
+    rm -f -- "$icon"
+fi
+if [[ -f $data_home/somawave/radio-template.svg ]]; then
+    bash "$(dirname -- "$0")/theme-icon.sh" --remove || :
+    rm -f -- "$data_home/somawave/radio-template.svg"
+fi
 rm -f -- "$HOME/.local/bin/somawave" \
     "$data_home/applications/somawave.desktop"
 rm -rf -- "$data_home/somawave/venv"

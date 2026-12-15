@@ -1,6 +1,6 @@
 # SomaWave
 
-<img src="assets/somawave.svg" alt="SomaWave icon" width="96">
+<img src="assets/somawave.png" alt="SomaWave icon" width="96">
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-333333)
@@ -63,7 +63,7 @@ Settings cover stream quality, startup autoplay, reconnection, and spectrum disp
 
 [![SomaWave Settings dialog](docs/screenshots/settings.png)](docs/screenshots/settings.png)
 
-The Settings screenshot shows v1.0.0. The dialog has the same layout in v1.0.2.
+The Settings screenshot shows v1.0.0. The dialog has the same layout in v1.0.3.
 
 ## System requirements
 
@@ -78,12 +78,12 @@ The native Arch package was manually tested for installation and playback on Oma
 ## Native Arch Linux package
 
 The native package is recommended for Omarchy and CachyOS. On a fully
-up-to-date system, download [`somawave-1.0.2-1-any.pkg.tar.zst`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.2/somawave-1.0.2-1-any.pkg.tar.zst)
-and [`SHA256SUMS-arch`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.2/SHA256SUMS-arch) to the same directory and run:
+up-to-date system, download [`somawave-1.0.3-1-any.pkg.tar.zst`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/somawave-1.0.3-1-any.pkg.tar.zst)
+and [`SHA256SUMS-arch`](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/SHA256SUMS-arch) to the same directory and run:
 
 ```bash
 sha256sum -c SHA256SUMS-arch
-sudo pacman -U ./somawave-1.0.2-1-any.pkg.tar.zst
+sudo pacman -U ./somawave-1.0.3-1-any.pkg.tar.zst
 /usr/bin/somawave
 ```
 
@@ -91,7 +91,7 @@ Pacman resolves Bash, GLib, the hicolor icon theme, MPV, Python 3.11 or newer, R
 `python-textual` from 8.2.8 up to (but excluding) 9. The desktop launcher
 prefers Omarchy's terminal dispatcher when present, then `xdg-terminal-exec`,
 then GLib's terminal selection. The app can also start directly in any
-Textual-compatible terminal. The v1.0.2 native package was built for Python
+Textual-compatible terminal. The v1.0.3 native package was built for Python
 3.14. After a Python minor-version upgrade, use a native package rebuilt
 against the new version.
 
@@ -126,7 +126,7 @@ From the extracted Linux archive or a checkout of this repository, run the insta
 ./scripts/install.sh
 ```
 
-The installer checks for Python and MPV, creates or reuses a dedicated Python virtual environment, and installs Textual and its Python dependencies there. It installs a desktop launcher and adds the SVG icon if no override exists. Installation runs as your regular user.
+The installer checks for Python and MPV, creates or reuses a dedicated Python virtual environment, and installs Textual and its Python dependencies there. It installs a desktop launcher and adds the full-color radio icon if no override exists. Installation runs as your regular user.
 
 Open **SomaWave** from your app menu or run `~/.local/bin/somawave` in your existing terminal. Use `somawave` when `~/.local/bin` is on your PATH.
 
@@ -134,12 +134,12 @@ On Omarchy, the app menu uses Omarchy's native TUI launcher, or its terminal lau
 
 ### Distribution downloads
 
-Download the [Linux archive](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.2/SomaWave-1.0.2-linux.tar.gz) and [SHA256SUMS](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.2/SHA256SUMS) to the same directory. Verify the archive before extracting and installing it.
+Download the [Linux archive](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/SomaWave-1.0.3-linux.tar.gz) and [SHA256SUMS](https://github.com/StaleUser0101/SomaWave/releases/download/v1.0.3/SHA256SUMS) to the same directory. Verify the archive before extracting and installing it.
 
 ```bash
 sha256sum -c --ignore-missing SHA256SUMS
-tar -xzf SomaWave-1.0.2-linux.tar.gz
-cd SomaWave-1.0.2
+tar -xzf SomaWave-1.0.3-linux.tar.gz
+cd SomaWave-1.0.3
 ./scripts/install.sh
 ```
 
@@ -192,7 +192,11 @@ Press **O** or click **Settings** in the header. Changes save immediately. Press
 
 ## Omarchy theme and spectrum
 
-SomaWave reads the active Omarchy `colors.toml` from the current theme under `~/.local/state/omarchy` or the legacy `~/.config/omarchy` location. It also checks the corresponding XDG paths. Light and dark palettes reload within about a second, with contrast adjustments for text and controls. The original SomaWave palette is used when a readable Omarchy palette is unavailable. SomaWave leaves the terminal's opacity settings and launcher icon in place.
+SomaWave reads the active Omarchy `colors.toml` from the current theme under `~/.local/state/omarchy` or the legacy `~/.config/omarchy` location. It also checks the corresponding XDG paths. Light and dark palettes reload within about a second, with contrast adjustments for text and controls. The original SomaWave palette is used when a readable Omarchy palette is unavailable. SomaWave leaves terminal opacity unchanged.
+
+The launcher uses `Icon=somawave`. Desktop icon themes take precedence over the full-color radio. On Omarchy the standalone installer or first native desktop launch registers `~/.config/omarchy/hooks/theme-set.d/somawave`. It draws a scalable radio from the active background, foreground and accent whenever the theme changes. A dedicated Omarchy icon takes priority. Missing or unreadable colors restore full color. Reopen the launcher if it caches an old icon.
+
+To remove the native per-user hook immediately, run `/usr/lib/somawave/theme-icon --remove` before removing the package. Otherwise the hook cleans itself up on the next theme change after removal.
 
 The spectrum shows up to 40 logarithmically spaced bands from 45 Hz to 10.5 kHz and refreshes at up to 30 frames per second. MPV's built-in FFmpeg filters measure a copy of the decoded SomaWave stream before volume and mute are applied. The display combines adjacent bands in narrow panels and uses up to eight rows, shrinking or hiding to leave room for the metadata and controls.
 

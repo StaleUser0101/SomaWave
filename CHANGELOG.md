@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
+- Replace the launcher and README waveform with a radio. Follow Omarchy theme changes with a per-user hook and use full color elsewhere.
 - Preserve custom launcher icons and recognize theme overrides during installation and removal.
 
 ## 1.0.2

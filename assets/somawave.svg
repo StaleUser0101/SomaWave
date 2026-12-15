@@ -1,5 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#222C36"/>
-  <path d="M11 29v6 M18 25v14 M25 21v22 M32 15v34 M39 21v22 M46 25v14 M53 29v6"
-        fill="none" stroke="#64D8BB" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="221 311 800 800" width="512" height="512">
+  <defs>
+    <linearGradient id="rim" x2="100%" y2="45%">
+      <stop stop-color="#ee60ff"/><stop offset=".35" stop-color="#7845ff"/>
+      <stop offset=".75" stop-color="#0088ff"/><stop offset="1" stop-color="#00edff"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="100%" y2="55%">
+      <stop stop-color="#241747"/><stop offset="1" stop-color="#031631"/>
+    </linearGradient>
+    <linearGradient id="light" x2="100%" y2="0%">
+      <stop stop-color="#dd38ff"/><stop offset=".42" stop-color="#8277ff"/>
+      <stop offset=".72" stop-color="#18dfff"/><stop offset="1" stop-color="#00fffb"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#rim)">
+    <path d="M351 978v29q0 20 23 20h27q16 0 22-14l14-35M888 978v29q0 20-23 20h-27q-16 0-22-14l-14-35"/>
+    <path d="M397 525Q401 515 421 511L817 421L825 448L482 533Z"/>
+    <circle cx="840" cy="433" r="38"/>
+    <rect x="251" y="520" width="740" height="475" rx="135"/>
+  </g>
+  <rect x="292" y="558" width="659" height="396" rx="94" fill="url(#panel)"/>
+  <rect x="334" y="595" width="578" height="116" rx="36" fill="#06112b" stroke="url(#light)" stroke-width="3"/>
+  <path d="M398 705V658M449 705V672M500 705V650M551 705V671M601 705V650M652 705V671M700 705V667M802 705V671M851 705V652" stroke="url(#light)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M751 709V618" stroke="#00fffb" stroke-width="18" stroke-linecap="round"/>
+  <path fill="url(#light)" d="M334 838C362 838 372 793 398 793S426 835 450 835C477 835 486 760 520 760S567 844 591 844C613 844 617 798 640 798S675 831 700 835Q707 839 698 844C677 854 660 829 646 837C625 846 622 890 590 890C557 890 550 818 522 818S489 896 454 896C424 896 422 834 391 834C369 834 354 857 332 847Q323 841 334 838Z"/>
+  <circle cx="817" cy="839" r="81" fill="none" stroke="#00fffb" stroke-width="19"/>
+  <path fill="#00fffb" d="M796 812Q796 798 809 805L850 831Q859 838 849 845L809 871Q796 878 796 864Z"/>
 </svg>

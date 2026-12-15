@@ -1,5 +1,8 @@
 #!/bin/sh
 
+if command -v omarchy-theme-set >/dev/null 2>&1; then
+    /usr/lib/somawave/theme-icon || :
+fi
 if command -v omarchy-launch-tui >/dev/null 2>&1; then
     exec omarchy-launch-tui --app-id=somawave /usr/bin/somawave
 elif command -v omarchy-launch-terminal >/dev/null 2>&1; then
