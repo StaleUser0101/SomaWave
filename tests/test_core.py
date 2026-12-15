@@ -227,7 +227,10 @@ class PlayerTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as directory:
             audio = Path(directory) / "tone.wav"
             with wave.open(str(audio), "wb") as stream:
-                rate = 24000
+                # MPV 0.37 can deliver just one spectrum frame per WAV packet.
+                # At 48 kHz those packets span 43 ms instead of 85 ms, so the
+                # quiet transition reaches the analyzer within the resume check.
+                rate = 48000
                 stream.setparams((1, 2, rate, 0, "NONE", "not compressed"))
                 tone = array("h", (round(6000 * math.sin(math.tau * 440 * i / rate))
                                    for i in range(rate)))
